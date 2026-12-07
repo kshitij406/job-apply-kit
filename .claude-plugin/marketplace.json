@@ -1,0 +1,11 @@
+{
+  "name": "job-apply-kit",
+  "owner": { "name": "job-apply-kit contributors" },
+  "plugins": [
+    {
+      "name": "job-apply-kit",
+      "source": "./",
+      "description": "Sort job emails, find roles, tailor CVs, fill applications and track them, with per-feature permissions."
+    }
+  ]
+}

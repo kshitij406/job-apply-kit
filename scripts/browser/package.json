@@ -1,0 +1,6 @@
+{
+  "name": "job-apply-kit-browser",
+  "private": true,
+  "description": "Playwright helper for job-apply-kit (connects to your own Chrome; downloads no browser).",
+  "dependencies": { "playwright-core": "^1.48.0" }
+}

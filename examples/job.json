@@ -1,0 +1,32 @@
+{
+  "key": "Acme_SWE",
+  "profile": "Second-year Computer Science student with one software internship, looking for the 12-month Software Engineering placement at Acme in Bristol. Most of my work is in Python and SQL.",
+  "experience": [
+    {
+      "title": "<b>Software Developer Intern</b>, Example Ltd",
+      "date": "Jun 2026 to Sep 2026",
+      "sub": "Leeds, UK",
+      "bullets": [
+        "Built a CSV import tool in Python that replaced a manual copy-paste step used weekly by the finance team.",
+        "Found and fixed a duplicate-record bug by adding a unique index, after tracing it to the import key.",
+        "Wrote unit tests for the import rules and ran them in CI on every push."
+      ]
+    }
+  ],
+  "projects": [
+    {"title": "<b>Study planner</b> (github.com/you/planner)", "date": "2025",
+     "bullets": ["A Flask web app that schedules revision sessions around deadlines; used by 12 classmates."]},
+    {"title": "<b>Hackathon, 2nd place</b>", "date": "2026",
+     "bullets": ["Team of four; I wrote the backend API in FastAPI."]}
+  ],
+  "skills": [["Programming", "Python, SQL, Java (intermediate)"], ["Tools", "Git, Linux, Docker (basic)"]],
+  "letter": {
+    "to": ["Early Careers Team", "Acme Ltd", "Bristol"],
+    "re": "Software Engineering Placement, 12 months (Ref ACME-123)",
+    "body": [
+      "I am applying for the 12-month Software Engineering placement in Bristol. Acme's work on X is what drew me to the role.",
+      "At Example Ltd I built a Python import tool that replaced a weekly manual step, and traced a duplicate-record bug to its root cause.",
+      "I have not yet worked on a large production codebase and would expect to learn that with your team. I am available from July 2027."
+    ]
+  }
+}

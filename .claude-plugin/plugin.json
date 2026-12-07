@@ -1,0 +1,8 @@
+{
+  "name": "job-apply-kit",
+  "version": "0.1.0",
+  "description": "Claude Code skills for a job or placement search: sort application emails, find roles, tailor a CV and cover letter per job, fill (and optionally submit) application forms, and keep a tracker. Every feature is switched on or off in one config file.",
+  "author": { "name": "job-apply-kit contributors" },
+  "license": "MIT",
+  "keywords": ["jobs", "applications", "cv", "resume", "placement", "internship", "tracker"]
+}

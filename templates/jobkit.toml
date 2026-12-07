@@ -1,0 +1,68 @@
+# job-apply-kit settings. Every skill reads this file first and obeys it.
+# A feature runs only if it is switched on below AND your tier allows it.
+# Check what is actually allowed with:  python3 <kit>/scripts/check_config.py
+
+[tier]
+# 1 = research   find roles, tailor CVs and letters, keep the tracker. No browser forms, no email.
+# 2 = assist     + read and label job emails, fill application forms. YOU press Submit.
+# 3 = autopilot  + Claude presses Submit, creates portal accounts, sends email applications.
+level = 1
+
+[features]
+find_roles      = true
+tailor_cv       = true
+track           = true
+sort_email      = false   # tier 2+
+fill_forms      = false   # tier 2+
+submit          = false   # tier 3: Claude presses Submit without asking
+create_accounts = false   # tier 3: Claude creates ATS accounts (passwords go in accounts_file)
+email_apply     = false   # tier 3: Claude sends applications by email (needs mail.access = "send")
+
+[mail]
+# none | read | label | send. Tier 1 forces none, tier 2 allows up to label.
+access  = "none"
+# browser   = Gmail/Outlook web page in the automation Chrome (you stay signed in there).
+# connector = a mail connector you have added to Claude (Gmail MCP). Make sure it is YOUR account.
+method  = "browser"
+address = ""            # the mailbox you apply from, e.g. you@example.com
+
+[sites]
+# Domains Claude must never open, for searching or applying (subdomains included).
+blocked = ["linkedin.com"]
+# If not empty, Claude may ONLY use these domains for sourcing (job boards, company sites).
+allowed_only = []
+
+[browser]
+cdp_port = 9222          # the automation Chrome started by scripts/browser/start-chrome.sh
+max_tabs = 10            # across all agents together; keep low on a laptop
+
+[limits]
+per_day_default = 10     # applications per daily run if you don't give a number
+per_day_max     = 20
+max_per_employer = 2     # never apply to the same employer more than this, ever
+
+[models]
+# The main session plans and checks. Sub-agents do the bulk work on cheaper models.
+search  = "haiku"        # sourcing roles, sorting email
+fill    = "sonnet"       # filling forms (needs judgement)
+parallel_agents = 3      # fill agents at once (each uses up to 2 tabs)
+
+[search]
+# Plain words; Claude reads these when finding roles.
+country     = "United Kingdom"
+role_types  = ["placement / year in industry (44+ weeks)"]
+fields      = ["software engineering", "data", "IT support / infrastructure", "test / QA", "cyber security", "technology consulting"]
+start       = "summer 2027"
+locations   = ["anywhere in the UK"]
+exclude     = ["needs security clearance", "UK citizens only", "graduate schemes", "summer internships under 12 weeks"]
+sources     = ["company careers pages", "Gradcracker", "Bright Network", "TargetJobs", "RateMyPlacement", "Indeed"]
+
+[files]
+# Paths are relative to this folder.
+facts        = "profile/facts.md"         # everything true about you; the ONLY source for CVs and forms
+answer_bank  = "profile/answer-bank.md"   # fixed answers for common form questions
+cv_rules     = "profile/cv-rules.md"      # your style rules for CVs and letters
+cv_base      = "profile/cv_base.json"     # name, contact, education: shared by every CV
+accounts_file = "private/accounts.md"     # only used if create_accounts is on; gitignored
+tracker      = "tracker.md"
+output       = "applications"             # one folder per application

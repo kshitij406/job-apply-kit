@@ -1,0 +1,7 @@
+# Keep your personal data out of git.
+private/
+profile/
+applications/
+records/
+tracker.md
+*.pdf

@@ -1,0 +1,18 @@
+{
+  "name": "Your Name",
+  "contact": ["City, Country | +00 0000 000000 | you@example.com",
+              "yoursite.example | github.com/you | linkedin.com/in/you"],
+  "letter_contact": "City, Country | +00 0000 000000 | you@example.com | linkedin.com/in/you",
+  "file_prefix": "Your_Name",
+  "sections": ["profile", "education", "experience", "projects", "skills"],
+  "education": [
+    {
+      "title": "<b>University Name</b>, City",
+      "date": "Sep 2025 to Jun 2029",
+      "sub": "BSc (Hons) Computer Science",
+      "sub_right": "Expected 2:1",
+      "rows": [["Module one; Module two", "First"]]
+    }
+  ],
+  "skills": [["Languages", "English (fluent)"]]
+}

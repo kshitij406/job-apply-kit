@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+*.pyc
+# never commit a test workspace or generated PDFs
+workspace/
+*.pdf
+tracker.md
